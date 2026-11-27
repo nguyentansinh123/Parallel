@@ -1,0 +1,7 @@
+.trigger_img {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 40px;
+  cursor: pointer;
+}

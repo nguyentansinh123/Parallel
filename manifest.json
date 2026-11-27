@@ -13,6 +13,13 @@
     "service_worker": "dist/background/service-worker.js",
     "type": "module"
   },
+  "content_scripts": [
+    {
+      "js": ["dist/scripts/triggerButton.js"],
+      "css": ["styles/triggerButton.css"],
+      "matches": ["https://*/*"]
+    }
+  ],
 
   "host_permissions": ["https://generativelanguage.googleapis.com/*"]
 }
