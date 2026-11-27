@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Parallel",
+  "version": "1.0",
+  "description": "Enhance your reading experience with AI-powered text summarization, customizable fonts, and adjustable text sizes tailored to your preferences.",
+  "icons": {
+    "16": "images/icon-16.png",
+    "32": "images/icon-32.png",
+    "48": "images/icon-48.png",
+    "128": "images/icon-128.png"
+  },
+  "background": {
+    "service_worker": "dist/background/service-worker.js",
+    "type": "module"
+  },
+
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"]
+}

@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "chrome-types": "^0.1.465"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.8",
+    "typescript": "^7.0.2"
+  },
+  "scripts": {
+    "dev": "tsc --watch"
+  }
+}

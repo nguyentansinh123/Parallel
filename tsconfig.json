@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "dist",
+    "types": ["chrome"]
+  },
+  "include": ["background/**/*.ts", "content/**/*.ts", "popup/**/*.ts"]
+}
