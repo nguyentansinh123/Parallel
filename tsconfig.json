@@ -4,5 +4,5 @@
     "outDir": "dist",
     "types": ["chrome"]
   },
-  "include": ["background/**/*.ts", "scripts/**/*.ts", "popup/**/*.ts"]
+  "include": ["src/background/**/*.ts", "src/scripts/**/*.ts", "src/popup/**/*.ts"]
 }

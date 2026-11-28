@@ -15,8 +15,8 @@
   },
   "content_scripts": [
     {
-      "js": ["dist/scripts/triggerButton.js"],
-      "css": ["styles/triggerButton.css"],
+      "js": ["dist/scripts/triggerButton.js", "dist/scripts/treeList.js"],
+      "css": ["src/scripts/styles/triggerButton.css"],
       "matches": ["https://*/*"]
     }
   ],

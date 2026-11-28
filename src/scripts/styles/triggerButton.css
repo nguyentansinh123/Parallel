@@ -1,7 +1,8 @@
 .trigger_img {
   position: fixed;
   right: 16px;
-  bottom: 16px;
+  bottom: 50%;
   width: 40px;
   cursor: pointer;
+  opacity: 0.3;
 }
