@@ -25,8 +25,6 @@ const createABox = (t: string, styleOfTheBox: CSSStyleDeclaration) => {
     // TODO: Adjust dimensions according to length of AI translation or summary
     const properties = [
         // Box dimensions
-        "width",
-        "height",
         "box-sizing",
 
         // Spacing
@@ -56,6 +54,9 @@ const createABox = (t: string, styleOfTheBox: CSSStyleDeclaration) => {
             styleOfTheBox.getPropertyValue(property)
         );
     }
+
+    box.style.width = "auto"
+    box.style.height = "auto"
 
     // Customize the translated content's appearance
     box.style.backgroundColor = "#F5F3EE";
