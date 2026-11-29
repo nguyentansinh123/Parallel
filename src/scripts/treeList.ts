@@ -1,6 +1,9 @@
+const MAIN_CONTENT_RATIO_THRESHOLD = 0.6;
+
 let root = document.body;
 
 let visibleTotalTextLength = root.innerText.length;
+let thresHoldOfTextLength = visibleTotalTextLength * MAIN_CONTENT_RATIO_THRESHOLD
 
 console.log("this is total length");
 console.log(visibleTotalTextLength);
@@ -27,7 +30,9 @@ console.log(visibleTotalTextLength);
  * website-specific rules to support different page structures.
  */
 
-function goFromElementToChild(root: Node): number {
+function findMainContentNode(root: Node): Node | null {
+    
+    let res : Node | null = null
 
     function dfs(node: Node | null): number{
         
@@ -36,21 +41,37 @@ function goFromElementToChild(root: Node): number {
         }
         
         let currLen = 0
-
-        if (node.nodeType === Node.TEXT_NODE) {
-            currLen = node.textContent?.length ?? 0;
+        
+        if (node.nodeType == Node.TEXT_NODE){
+            currLen = node.textContent?.length ?? 0
         }
+        
+        let leftLen = dfs(node.firstChild)
+        
+        let halfSubTree = leftLen + currLen
 
-        let childLen = dfs(node.firstChild)
+        if (
+            res === null &&
+            node.nodeType === Node.ELEMENT_NODE &&
+            halfSubTree >= thresHoldOfTextLength
+        ) {
+            res = node;
+        }
         
-        let subTreeLen = currLen + childLen
+        let rightLen = dfs(node.nextSibling)
         
-        console.log(node.nodeName, subTreeLen);
+        let wholeSubTree = halfSubTree + rightLen
+
+        return wholeSubTree
         
-        return subTreeLen + dfs(node.nextSibling)
     }
+    dfs(root)
     
-  return dfs(root);
+  return res;
 }
 
-goFromElementToChild(root)
+let majorityTextNode = findMainContentNode(root)
+console.log(majorityTextNode);
+
+
+

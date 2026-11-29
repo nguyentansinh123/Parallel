@@ -1,6 +1,8 @@
 "use strict";
+const MAIN_CONTENT_RATIO_THRESHOLD = 0.6;
 let root = document.body;
 let visibleTotalTextLength = root.innerText.length;
+let thresHoldOfTextLength = visibleTotalTextLength * MAIN_CONTENT_RATIO_THRESHOLD;
 console.log("this is total length");
 console.log(visibleTotalTextLength);
 /*
@@ -24,20 +26,29 @@ console.log(visibleTotalTextLength);
  * Extend the algorithm with additional detection strategies and
  * website-specific rules to support different page structures.
  */
-function goFromElementToChild(root) {
+function findMainContentNode(root) {
+    let res = null;
     function dfs(node) {
         if (!node) {
             return 0;
         }
         let currLen = 0;
-        if (node.nodeType === Node.TEXT_NODE) {
+        if (node.nodeType == Node.TEXT_NODE) {
             currLen = node.textContent?.length ?? 0;
         }
-        let childLen = dfs(node.firstChild);
-        let subTreeLen = currLen + childLen;
-        console.log(node.nodeName, subTreeLen);
-        return subTreeLen + dfs(node.nextSibling);
+        let leftLen = dfs(node.firstChild);
+        let halfSubTree = leftLen + currLen;
+        if (res === null &&
+            node.nodeType === Node.ELEMENT_NODE &&
+            halfSubTree >= thresHoldOfTextLength) {
+            res = node;
+        }
+        let rightLen = dfs(node.nextSibling);
+        let wholeSubTree = halfSubTree + rightLen;
+        return wholeSubTree;
     }
-    return dfs(root);
+    dfs(root);
+    return res;
 }
-goFromElementToChild(root);
+let majorityTextNode = findMainContentNode(root);
+console.log(majorityTextNode);
