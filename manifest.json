@@ -10,21 +10,21 @@
     "128": "images/icon-128.png"
   },
   "background": {
-    "service_worker": "dist/background/service-worker.js",
+    "service_worker": "dist/src/background/service-worker.js",
     "type": "module"
   },
   "content_scripts": [
     {
-      "js": ["dist/scripts/triggerButton.js", "dist/scripts/treeList.js"],
+      "js": ["dist/src/scripts/triggerButton.js", "dist/src/scripts/treeList.js"],
       "css": ["src/scripts/styles/triggerButton.css"],
       "matches": ["https://*/*"]
     }
   ],
 
   "web_accessible_resources": [
-    {
+   {
       "resources": ["images/sideicon.png"],
-      "matches": ["https://*/*"]
+      "matches": ["<all_urls>"]
     }
   ],
 
