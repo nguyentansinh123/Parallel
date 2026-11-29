@@ -7,6 +7,7 @@ function getStyleOfTheBox(ele) {
         return style;
     }
     /*
+    TODO:
     This might cause some font errror and stuff
     */
     return window.getComputedStyle(ele.parentElement ?? document.body);
@@ -15,6 +16,7 @@ const createABox = (t, styleOfTheBox) => {
     let box = document.createElement(t);
     box.classList.add("theParralelBox");
     box.textContent = "This is the demo one";
+    // TODO: Adjust dimensions according to length of AI translation or summary
     const properties = [
         // Box dimensions
         "width",
@@ -44,5 +46,6 @@ const createABox = (t, styleOfTheBox) => {
     // Customize the translated content's appearance
     box.style.backgroundColor = "#F5F3EE";
     box.style.color = "#4B5563";
+    console.log(box);
     return box;
 };

@@ -8,6 +8,7 @@ function getStyleOfTheBox(ele: Node): CSSStyleDeclaration {
     }
     
     /* 
+    TODO:
     This might cause some font errror and stuff
     */
     return window.getComputedStyle(
@@ -21,6 +22,7 @@ const createABox = (t: string, styleOfTheBox: CSSStyleDeclaration) => {
     box.classList.add("theParralelBox")
     box.textContent = "This is the demo one";
 
+    // TODO: Adjust dimensions according to length of AI translation or summary
     const properties = [
         // Box dimensions
         "width",
@@ -58,6 +60,9 @@ const createABox = (t: string, styleOfTheBox: CSSStyleDeclaration) => {
     // Customize the translated content's appearance
     box.style.backgroundColor = "#F5F3EE";
     box.style.color = "#4B5563";
+    
+    console.log(box);
+    
 
     return box;
 };

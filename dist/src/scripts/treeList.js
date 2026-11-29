@@ -56,12 +56,13 @@ console.log(majorityTextNode);
 if (majorityTextNode?.hasChildNodes) {
     let currNode = majorityTextNode.childNodes;
     for (const node of currNode) {
-        let nodeName = node.nodeName;
         // Skip empty or whitespace-only nodes.
         if (!node.textContent?.trim()) {
             continue;
         }
+        let nodeName = node.nodeName;
         let styleOfTheBox = getStyleOfTheBox(node);
-        createABox(nodeName, styleOfTheBox);
+        let box = createABox(nodeName, styleOfTheBox);
+        node.appendChild(box);
     }
 }
