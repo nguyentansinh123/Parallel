@@ -50,12 +50,22 @@ function findMainContentNode(root) {
     dfs(root);
     return res;
 }
+// Lấy node con ra để dùng nếu node hiện tại chưa phaỉ là điểm đến cuối cùng
+function getContentChildren(parent) {
+    return Array.from(parent.childNodes).filter((node) => node instanceof HTMLElement && Boolean(node.textContent?.trim()));
+}
 // Identify the node containing the main content of the webpage.
 let majorityTextNode = findMainContentNode(root);
 console.log(majorityTextNode);
 if (majorityTextNode?.hasChildNodes) {
-    let currNode = majorityTextNode.childNodes;
-    for (const node of currNode) {
+    let arr = getContentChildren(majorityTextNode);
+    while (arr.length === 1 && arr[0].matches("main, article, section, div")) {
+        const children = getContentChildren(arr[0]);
+        if (children.length === 0)
+            break;
+        arr = children;
+    }
+    for (const node of arr) {
         // Skip empty or whitespace-only nodes.
         if (!node.textContent?.trim()) {
             continue;
