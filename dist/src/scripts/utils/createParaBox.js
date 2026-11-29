@@ -7,11 +7,14 @@ function getStyleOfTheBox(ele) {
         return style;
     }
     /*
-    TODO:
-    This might cause some font errror and stuff
-    */
+      TODO:
+      This might cause some font errror and stuff
+      */
     return window.getComputedStyle(ele.parentElement ?? document.body);
 }
+const generateBoxColor = (backgroundColor, textColor) => {
+    return `color-mix(in srgb, ${backgroundColor} 94%, ${textColor} 6%)`;
+};
 const createABox = (t, styleOfTheBox) => {
     let box = document.createElement(t);
     box.classList.add("theParralelBox");
@@ -35,7 +38,6 @@ const createABox = (t, styleOfTheBox) => {
         "white-space",
         // Border
         "border",
-        "border-radius"
     ];
     // Copy the original element's styles
     for (const property of properties) {
@@ -44,8 +46,9 @@ const createABox = (t, styleOfTheBox) => {
     box.style.width = "auto";
     box.style.height = "auto";
     // Customize the translated content's appearance
-    box.style.backgroundColor = "#F5F3EE";
-    box.style.color = "#4B5563";
+    box.style.backgroundColor = generateBoxColor(styleOfTheBox.backgroundColor, styleOfTheBox.color);
+    box.style.color = styleOfTheBox.color;
+    box.style.borderRadius = "5px";
     console.log(box);
     return box;
 };
