@@ -50,5 +50,18 @@ function findMainContentNode(root) {
     dfs(root);
     return res;
 }
+// Identify the node containing the main content of the webpage.
 let majorityTextNode = findMainContentNode(root);
 console.log(majorityTextNode);
+if (majorityTextNode?.hasChildNodes) {
+    let currNode = majorityTextNode.childNodes;
+    for (const node of currNode) {
+        let nodeName = node.nodeName;
+        // Skip empty or whitespace-only nodes.
+        if (!node.textContent?.trim()) {
+            continue;
+        }
+        let styleOfTheBox = getStyleOfTheBox(node);
+        createABox(nodeName, styleOfTheBox);
+    }
+}

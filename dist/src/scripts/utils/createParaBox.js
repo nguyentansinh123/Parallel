@@ -1,0 +1,48 @@
+"use strict";
+// Retrieve the computed styles of an HTML element to replicate
+// its appearance when inserting translated content below it.
+function getStyleOfTheBox(ele) {
+    if (ele instanceof HTMLElement) {
+        const style = window.getComputedStyle(ele);
+        return style;
+    }
+    /*
+    This might cause some font errror and stuff
+    */
+    return window.getComputedStyle(ele.parentElement ?? document.body);
+}
+const createABox = (t, styleOfTheBox) => {
+    let box = document.createElement(t);
+    box.classList.add("theParralelBox");
+    box.textContent = "This is the demo one";
+    const properties = [
+        // Box dimensions
+        "width",
+        "height",
+        "box-sizing",
+        // Spacing
+        "padding",
+        "margin",
+        // Typography
+        "font-size",
+        "font-family",
+        "font-weight",
+        "font-style",
+        "line-height",
+        "letter-spacing",
+        "word-spacing",
+        "text-align",
+        "white-space",
+        // Border
+        "border",
+        "border-radius"
+    ];
+    // Copy the original element's styles
+    for (const property of properties) {
+        box.style.setProperty(property, styleOfTheBox.getPropertyValue(property));
+    }
+    // Customize the translated content's appearance
+    box.style.backgroundColor = "#F5F3EE";
+    box.style.color = "#4B5563";
+    return box;
+};
