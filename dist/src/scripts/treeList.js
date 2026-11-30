@@ -40,7 +40,6 @@ function findMainContentNode(root) {
         }
         let childrenTextLength = dfs(node.firstChild);
         let subtreeTextLength = childrenTextLength + ownTextLen;
-        console.log("subtreeTextLength", subtreeTextLength);
         if (node.nodeType === Node.ELEMENT_NODE) {
             subtreeLengths.set(node, subtreeTextLength);
         }
@@ -49,8 +48,6 @@ function findMainContentNode(root) {
         return subTreeAndSiblingLength;
     }
     let totalTextLength = dfs(root);
-    console.log("whole subtree count");
-    console.log(totalTextLength);
     const threshold = totalTextLength * MAIN_CONTENT_RATIO_THRESHOLD;
     if (totalTextLength === 0) {
         return null;
@@ -68,6 +65,12 @@ function getContentChildren(parent) {
         !node.matches(EXCLUDED_SELECTORS) &&
         Boolean(node.textContent?.trim()));
 }
+const HIGH_TRUST_SELECTORS = [
+    "main",
+    '[role="main"]',
+    "article",
+    '[role="article"]',
+];
 const EXCLUDED_SELECTORS = [
     // Navigation
     "nav",
@@ -85,9 +88,24 @@ const EXCLUDED_SELECTORS = [
     "svg",
     "[hidden]",
 ].join(",");
+const EXCLUDED_CODEBLOCK_TAGS = [
+    "pre",
+    "code",
+    "script",
+    "style",
+    "noscript",
+    "svg",
+    "textarea",
+    "input",
+    "kbd",
+    "samp",
+].join(", ");
 // Identify the node containing the main content of the webpage.
 let majorityTextNode = findMainContentNode(root);
 console.log("this is the majorityTextNode", majorityTextNode);
+if (majorityTextNode != null) {
+    grabingContext(majorityTextNode);
+}
 if (majorityTextNode?.hasChildNodes) {
     let arr = getContentChildren(majorityTextNode);
     while (arr.length === 1 && arr[0].matches("main, article, section, div")) {
@@ -102,8 +120,10 @@ if (majorityTextNode?.hasChildNodes) {
             continue;
         }
         let nodeName = node.nodeName;
-        let styleOfTheBox = getStyleOfTheBox(node);
-        let box = createABox(nodeName, styleOfTheBox);
-        node.appendChild(box);
+        if (!node.matches(EXCLUDED_CODEBLOCK_TAGS)) {
+            let styleOfTheBox = getStyleOfTheBox(node);
+            let box = createABox(nodeName, styleOfTheBox);
+            node.appendChild(box);
+        }
     }
 }

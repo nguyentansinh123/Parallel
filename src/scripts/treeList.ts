@@ -52,7 +52,6 @@ function findMainContentNode(root: Node): Node | null {
         let childrenTextLength = dfs(node.firstChild)
         
         let subtreeTextLength = childrenTextLength + ownTextLen 
-        console.log("subtreeTextLength",subtreeTextLength);
         
         if (node.nodeType === Node.ELEMENT_NODE) {
             subtreeLengths.set(node, subtreeTextLength)
@@ -66,8 +65,6 @@ function findMainContentNode(root: Node): Node | null {
         
     }
     let totalTextLength = dfs(root)
-    console.log("whole subtree count");
-    console.log(totalTextLength);
     
     const threshold =  totalTextLength * MAIN_CONTENT_RATIO_THRESHOLD
     
@@ -95,6 +92,13 @@ function getContentChildren(parent: Node): HTMLElement[] {
   )
 }
 
+const HIGH_TRUST_SELECTORS = [
+    "main",
+    '[role="main"]',
+    "article",
+    '[role="article"]',
+];
+
 
 const EXCLUDED_SELECTORS = [
     // Navigation
@@ -114,11 +118,28 @@ const EXCLUDED_SELECTORS = [
     "[hidden]",
 ].join(",");
 
+const EXCLUDED_CODEBLOCK_TAGS = [
+  "pre",
+  "code",
+  "script",
+  "style",
+  "noscript",
+  "svg",
+  "textarea",
+  "input",
+  "kbd",
+  "samp",
+].join(", ");
 
 
 // Identify the node containing the main content of the webpage.
 let majorityTextNode = findMainContentNode(root)
 console.log("this is the majorityTextNode",majorityTextNode);
+
+if (majorityTextNode != null){
+    grabingContext(majorityTextNode)
+}
+
 
 if (majorityTextNode?.hasChildNodes){
     let arr = getContentChildren(majorityTextNode)
@@ -138,10 +159,12 @@ if (majorityTextNode?.hasChildNodes){
             continue;
         }
         let nodeName = node.nodeName
+        if (!node.matches(EXCLUDED_CODEBLOCK_TAGS)){
+            let styleOfTheBox = getStyleOfTheBox(node)
+            let box = createABox(nodeName, styleOfTheBox)
+            node.appendChild(box)
+        }
         
-        let styleOfTheBox = getStyleOfTheBox(node)
-        let box = createABox(nodeName, styleOfTheBox)
-        node.appendChild(box)
         
 
     }
