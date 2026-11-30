@@ -3,6 +3,7 @@
   "name": "Parallel",
   "version": "1.0",
   "description": "Enhance your reading experience with AI-powered text summarization, customizable fonts, and adjustable text sizes tailored to your preferences.",
+  "permissions": ["storage"],
   "icons": {
     "16": "images/icon-16.png",
     "32": "images/icon-32.png",
@@ -32,6 +33,11 @@
       "matches": ["<all_urls>"]
     }
   ],
+
+  "action": {
+    "default_popup": "src/popup/index.html"
+  },
+
 
   "host_permissions": ["https://generativelanguage.googleapis.com/*"]
 }

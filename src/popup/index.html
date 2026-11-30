@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parallel translation settings</title>
+    <link rel="stylesheet" href="./popup.css">
+    <script type="module" src="../../dist/src/popup/index.js"></script>
+</head>
+<body>
+    <main>
+        <header>
+            <div class="wordmark">
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="../../images/icon-128.png" alt="">
+                </span>
+                Parallel
+            </div>
+            <h1>Translation settings</h1>
+        </header>
+
+        <form id="translation-settings">
+            <fieldset id="settings-fields" disabled>
+                <div class="language-route">
+                    <label>
+                        <span>From</span>
+                        <select id="source-language" name="source-language">
+                            <option value="auto">Auto-detect</option>
+                        </select>
+                    </label>
+                    <span class="route-arrow" aria-hidden="true">→</span>
+                    <label>
+                        <span>To</span>
+                        <select id="target-language" name="target-language"></select>
+                    </label>
+                </div>
+
+                <fieldset class="provider-section">
+                    <legend>Translation provider</legend>
+                    <div class="provider-options">
+                        <label class="provider-option">
+                            <input id="gemini" type="radio" name="provider" value="gemini" checked>
+                            <span>Gemini</span>
+                        </label>
+                        <label class="provider-option">
+                            <input id="deepseek" type="radio" name="provider" value="deepseek">
+                            <span>DeepSeek</span>
+                        </label>
+                    </div>
+
+                    <div class="key-field">
+                        <label id="api-key-label" for="api-key">Gemini API key</label>
+                        <div class="key-input">
+                            <input id="api-key" type="password" placeholder="Enter your API key"
+                                autocomplete="off" autocapitalize="off" spellcheck="false">
+                            <button type="button" id="toggle-key" aria-label="Show API key">Show</button>
+                        </div>
+                    </div>
+
+                    <label class="local-option">
+                        <input type="radio" name="provider" value="local" disabled>
+                        <span>Local model</span>
+                        <span class="availability">Coming later</span>
+                    </label>
+                </fieldset>
+            </fieldset>
+
+            <div class="form-footer">
+                <p id="settings-status" role="status"></p>
+                <button id="save-settings" type="submit" disabled>Save settings</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
