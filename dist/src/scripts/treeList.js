@@ -100,30 +100,32 @@ const EXCLUDED_CODEBLOCK_TAGS = [
     "kbd",
     "samp",
 ].join(", ");
-// Identify the node containing the main content of the webpage.
-let majorityTextNode = findMainContentNode(root);
-console.log("this is the majorityTextNode", majorityTextNode);
-if (majorityTextNode != null) {
-    grabingContext(majorityTextNode);
-}
-if (majorityTextNode?.hasChildNodes) {
-    let arr = getContentChildren(majorityTextNode);
-    while (arr.length === 1 && arr[0].matches("main, article, section, div")) {
-        const children = getContentChildren(arr[0]);
-        if (children.length === 0)
-            break;
-        arr = children;
+const initializeTranslation = () => {
+    // Identify the node containing the main content of the webpage.
+    let majorityTextNode = findMainContentNode(root);
+    console.log("this is the majorityTextNode", majorityTextNode);
+    if (majorityTextNode != null) {
+        grabingContext(majorityTextNode);
     }
-    for (const node of arr) {
-        // Skip empty or whitespace-only nodes.
-        if (!node.textContent?.trim()) {
-            continue;
+    if (majorityTextNode?.hasChildNodes) {
+        let arr = getContentChildren(majorityTextNode);
+        while (arr.length === 1 && arr[0].matches("main, article, section, div")) {
+            const children = getContentChildren(arr[0]);
+            if (children.length === 0)
+                break;
+            arr = children;
         }
-        let nodeName = node.nodeName;
-        if (!node.matches(EXCLUDED_CODEBLOCK_TAGS)) {
-            let styleOfTheBox = getStyleOfTheBox(node);
-            let box = createABox(nodeName, styleOfTheBox);
-            node.appendChild(box);
+        for (const node of arr) {
+            // Skip empty or whitespace-only nodes.
+            if (!node.textContent?.trim()) {
+                continue;
+            }
+            let nodeName = node.nodeName;
+            if (!node.matches(EXCLUDED_CODEBLOCK_TAGS)) {
+                let styleOfTheBox = getStyleOfTheBox(node);
+                let box = createABox(nodeName, styleOfTheBox);
+                node.appendChild(box);
+            }
         }
     }
-}
+};

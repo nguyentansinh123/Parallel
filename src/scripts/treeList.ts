@@ -132,6 +132,8 @@ const EXCLUDED_CODEBLOCK_TAGS = [
 ].join(", ");
 
 
+const initializeTranslation = () => {
+
 // Identify the node containing the main content of the webpage.
 let majorityTextNode = findMainContentNode(root)
 console.log("this is the majorityTextNode",majorityTextNode);
@@ -169,4 +171,6 @@ if (majorityTextNode?.hasChildNodes){
 
     }
 }
+}
+
 
