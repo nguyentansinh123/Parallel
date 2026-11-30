@@ -3,7 +3,6 @@ const MAIN_CONTENT_RATIO_THRESHOLD = 0.6;
 let root = document.body;
 
 let visibleTotalTextLength = root.innerText.length;
-let thresHoldOfTextLength = visibleTotalTextLength * MAIN_CONTENT_RATIO_THRESHOLD
 
 console.log("this is total length");
 console.log(visibleTotalTextLength);
@@ -32,56 +31,94 @@ console.log(visibleTotalTextLength);
 
 function findMainContentNode(root: Node): Node | null {
     
-    let res : Node | null = null
+    const subtreeLengths = new Map<Node, number>()
 
     function dfs(node: Node | null): number{
         
         if (!node){
             return 0
         }
+
+        if (node instanceof Element && node.matches(EXCLUDED_SELECTORS)) {
+            return dfs(node.nextSibling)
+        }
         
-        let currLen = 0
+        let ownTextLen = 0
         
         if (node.nodeType == Node.TEXT_NODE){
-            currLen = node.textContent?.length ?? 0
+            ownTextLen = node.textContent?.length ?? 0
         }
         
-        let leftLen = dfs(node.firstChild)
+        let childrenTextLength = dfs(node.firstChild)
         
-        let halfSubTree = leftLen + currLen
-
-        if (
-            res === null &&
-            node.nodeType === Node.ELEMENT_NODE &&
-            halfSubTree >= thresHoldOfTextLength
-        ) {
-            res = node;
+        let subtreeTextLength = childrenTextLength + ownTextLen 
+        console.log("subtreeTextLength",subtreeTextLength);
+        
+        if (node.nodeType === Node.ELEMENT_NODE) {
+            subtreeLengths.set(node, subtreeTextLength)
         }
-        
-        let rightLen = dfs(node.nextSibling)
-        
-        let wholeSubTree = halfSubTree + rightLen
 
-        return wholeSubTree
+        let siblingTextLen = dfs(node.nextSibling)
+        
+        let subTreeAndSiblingLength = subtreeTextLength + siblingTextLen 
+
+        return subTreeAndSiblingLength 
         
     }
-    dfs(root)
+    let totalTextLength = dfs(root)
+    console.log("whole subtree count");
+    console.log(totalTextLength);
     
-  return res;
+    const threshold =  totalTextLength * MAIN_CONTENT_RATIO_THRESHOLD
+    
+    if (totalTextLength === 0){
+        return null
+    }
+    
+    for (const [node, length] of subtreeLengths){
+        if (length >= threshold){
+            return node
+        }
+    }
+    
+    
+  return null;
 }
 
 // Lấy node con ra để dùng nếu node hiện tại chưa phaỉ là điểm đến cuối cùng
 function getContentChildren(parent: Node): HTMLElement[] {
   return Array.from(parent.childNodes).filter(
     (node): node is HTMLElement =>
-      node instanceof HTMLElement && Boolean(node.textContent?.trim()),
+        node instanceof HTMLElement &&
+        !node.matches(EXCLUDED_SELECTORS) &&
+        Boolean(node.textContent?.trim()),
   )
 }
 
 
+const EXCLUDED_SELECTORS = [
+    // Navigation
+    "nav",
+    "aside",
+    "#sidebar",
+    ".sidebar",
+    ".sidebar-scrollbox",
+    "[role='navigation']",
+    "[role='complementary']",
+    // Non-content elements
+    "script",
+    "style",
+    "noscript",
+    "footer",
+    "svg",
+    "[hidden]",
+].join(",");
+
+
+
 // Identify the node containing the main content of the webpage.
 let majorityTextNode = findMainContentNode(root)
-console.log(majorityTextNode);
+console.log("this is the majorityTextNode",majorityTextNode);
 
 if (majorityTextNode?.hasChildNodes){
     let arr = getContentChildren(majorityTextNode)

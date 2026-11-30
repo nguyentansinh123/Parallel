@@ -49,6 +49,6 @@ const createABox = (t, styleOfTheBox) => {
     box.style.backgroundColor = generateBoxColor(styleOfTheBox.backgroundColor, styleOfTheBox.color);
     box.style.color = styleOfTheBox.color;
     box.style.borderRadius = "5px";
-    console.log(box);
+    // console.log(box);
     return box;
 };

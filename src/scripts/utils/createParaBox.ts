@@ -62,7 +62,7 @@ const createABox = (t: string, styleOfTheBox: CSSStyleDeclaration) => {
   box.style.color = styleOfTheBox.color;
   box.style.borderRadius = "5px"
 
-  console.log(box);
+  // console.log(box);
 
   return box;
 };
