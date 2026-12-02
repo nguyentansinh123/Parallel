@@ -1,3 +1,6 @@
+// Need review
+
+let APIKEY= ""
 
 type GeminiPart = {
     text?: string;
@@ -13,7 +16,7 @@ type GeminiResponse = {
     }[];
 };
 
-const freeTierFlashGemini = async (text: string, apiKey: string) => {
+export const freeTierFlashGemini = async (text: string, apiKey = APIKEY) => {
   const url =
     "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
 
@@ -67,4 +70,3 @@ const freeTierFlashGemini = async (text: string, apiKey: string) => {
 
   return summary;
 };
-

@@ -15,10 +15,10 @@ function getStyleOfTheBox(ele) {
 const generateBoxColor = (backgroundColor, textColor) => {
     return `color-mix(in srgb, ${backgroundColor} 94%, ${textColor} 6%)`;
 };
-const createABox = (t, styleOfTheBox) => {
+const createABox = (t, styleOfTheBox, content) => {
     let box = document.createElement(t);
     box.classList.add("theParralelBox");
-    box.textContent = "This is the demo one";
+    box.textContent = content;
     // TODO: Adjust dimensions according to length of AI translation or summary
     const properties = [
         // Box dimensions

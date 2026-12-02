@@ -132,7 +132,7 @@ const EXCLUDED_CODEBLOCK_TAGS = [
 ].join(", ");
 
 
-const initializeTranslation = () => {
+const initializeTranslation = async () => {
 
 // Identify the node containing the main content of the webpage.
 let majorityTextNode = findMainContentNode(root)
@@ -162,8 +162,9 @@ if (majorityTextNode?.hasChildNodes){
         }
         let nodeName = node.nodeName
         if (!node.matches(EXCLUDED_CODEBLOCK_TAGS)){
+            const content = await requestTranslation(node.textContent)
             let styleOfTheBox = getStyleOfTheBox(node)
-            let box = createABox(nodeName, styleOfTheBox)
+            let box = createABox(nodeName, styleOfTheBox, content)
             node.appendChild(box)
         }
         

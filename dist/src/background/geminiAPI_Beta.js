@@ -1,5 +1,6 @@
-"use strict";
-const freeTierFlashGemini = async (text, apiKey) => {
+// Need review
+let APIKEY = "";
+export const freeTierFlashGemini = async (text, apiKey = APIKEY) => {
     const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
     const response = await fetch(url, {
         method: "POST",

@@ -10,7 +10,7 @@ const onToggleModeState = (): void => {
 
         if (!initialize) {
             initialize = true;
-            initializeTranslation();
+            initializeTranslation().catch(console.error);
         }
 
         document.querySelectorAll(".theParralelBox").forEach((box) => {
@@ -27,7 +27,9 @@ const onToggleModeState = (): void => {
 
 
 let imageButton = document.createElement("img");
-imageButton.src = browser.runtime.getURL("images/sideicon.png");
+// need review
+const extensionRuntime = typeof browser !== "undefined" && browser.runtime ? browser.runtime : chrome.runtime;
+imageButton.src = extensionRuntime.getURL("images/sideicon.png");
 imageButton.classList.add("trigger_img");
 imageButton.addEventListener("click", onToggleModeState);
 

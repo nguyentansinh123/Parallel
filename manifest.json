@@ -19,6 +19,7 @@
         "dist/src/scripts/triggerButton.js",
         "dist/src/scripts/utils/createParaBox.js",
         "dist/src/scripts/utils/context.js",
+        "dist/src/scripts/utils/message.js",
         "dist/src/scripts/treeList.js"
       ],
       "css": ["src/scripts/styles/triggerButton.css"],
