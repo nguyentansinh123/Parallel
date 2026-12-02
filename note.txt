@@ -1,0 +1,15 @@
+- extract each box text content
+- prompt for translation
+    + should contain from language to language
+    + keep name and term the same in the original add a () of translation next to it
+    + do the best to convey the full meaning dont try to summary or make it more lengthy
+    
+- Context Loading
+    + grabbing context sẽ là cái lấy full page 
+        gửi request đầu tiên xong sẽ tóm gọn lại thành 2 - 3 câu về nội dung 
+        đang nói về cái j làm cái j xong sẽ thành cái đi kèm cùng các đoạn dịch của box (cai prompt for translation)
+        
+(need more elaborate)
+- Redis will save already translate for the last 3 - 4 stuff
+
+- Fix the icon multiple clicking bugs

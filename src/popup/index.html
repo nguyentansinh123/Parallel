@@ -21,19 +21,10 @@
 
         <form id="translation-settings">
             <fieldset id="settings-fields">
-                <div class="language-route">
-                    <label>
-                        <span>From</span>
-                        <select id="source-language" name="source-language">
-                            <option value="auto">Auto-detect</option>
-                        </select>
-                    </label>
-                    <span class="route-arrow" aria-hidden="true">→</span>
-                    <label>
-                        <span>To</span>
-                        <select id="target-language" name="target-language"></select>
-                    </label>
-                </div>
+                <label class="target-field">
+                    <span>Translate to</span>
+                    <select id="target-language" name="target-language"></select>
+                </label>
 
                 <fieldset class="provider-section" disabled>
                     <legend>Translation provider</legend>
