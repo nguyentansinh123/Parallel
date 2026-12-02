@@ -1,6 +1,6 @@
 - extract each box text content
 - prompt for translation
-    + should contain from language to language
+    + should contain from any language to vietnamese 
     + keep name and term the same in the original add a () of translation next to it
     + do the best to convey the full meaning dont try to summary or make it more lengthy
     

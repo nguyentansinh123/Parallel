@@ -53,7 +53,6 @@ document.querySelector(".provider-options")!.addEventListener("change", (event) 
 
 
 // api key
-
 const form = document.querySelector<HTMLFormElement>("#translation-settings")!;
 
 form.addEventListener("submit", (event) => {
