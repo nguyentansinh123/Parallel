@@ -6,3 +6,7 @@
   cursor: pointer;
   opacity: 0.3;
 }
+
+.parallel-hidden {
+    display: none !important;
+}
